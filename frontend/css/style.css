@@ -170,24 +170,45 @@ select {
   gap: 0.45rem;
   color: var(--text-muted);
   font-weight: 500;
+  position: relative;
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2.3rem;
+  margin-top: -1.15rem;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  border: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.3s ease;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
 }
 
 .nav-links a {
   border-radius: 999px;
   padding: 0.48rem 0.8rem;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.nav-links a:not(.button):hover {
-  background: var(--surface-muted);
+.nav-links .nav-item {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links a.nav-item:hover {
   color: var(--text);
 }
 
 .nav-links a[aria-current="page"] {
   color: var(--text);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
-  border: var(--glass-border);
+  /* The background is now handled by .nav-indicator */
 }
 
 .button {
