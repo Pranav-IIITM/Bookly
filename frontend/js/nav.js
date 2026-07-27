@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const width = elementRect.width;
 
     indicator.style.opacity = '1';
-    indicator.style.transform = \`translateX(\${offsetLeft}px)\`;
-    indicator.style.width = \`\${width}px\`;
+    indicator.style.transform = `translateX(${offsetLeft}px)`;
+    indicator.style.width = `${width}px`;
   }
 
   // Initialize indicator on the active item (if any)
