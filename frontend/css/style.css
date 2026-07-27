@@ -83,17 +83,21 @@
   100% { background-position: 0% 50%; }
 }
 
+html {
+  background-color: var(--background);
+  transition: background-color 0.3s ease;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--background);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   position: relative;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 body::after {
@@ -819,4 +823,47 @@ select {
 [data-theme="dark"] .theme-toggle-btn .moon {
   opacity: 1;
   transform: rotate(0) scale(1);
+}
+
+/* Interactive Background Effects */
+.cursor-glow {
+  position: fixed;
+  top: -150px;
+  left: -150px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--grad-1) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(40px);
+  will-change: transform;
+}
+
+.click-ripple {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1);
+  animation: ripple-anim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ripple-anim {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+    border-width: 4px;
+    box-shadow: 0 0 10px var(--primary);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(15);
+    opacity: 0;
+    border-width: 1px;
+    box-shadow: 0 0 40px transparent;
+  }
 }
