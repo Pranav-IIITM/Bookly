@@ -322,6 +322,11 @@ select {
   color: var(--text-muted);
   border-color: transparent;
   box-shadow: none;
+  text-shadow: none;
+}
+
+.button-ghost::before {
+  display: none;
 }
 
 .button-ghost:hover {
