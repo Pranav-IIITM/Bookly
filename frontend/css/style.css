@@ -768,3 +768,55 @@ select {
     align-items: stretch;
   }
 }
+
+
+/* Theme Toggle Button Animations */
+.theme-toggle-btn {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: var(--glass-border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface-muted);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(15, 118, 110, 0.2);
+}
+
+.theme-toggle-btn svg {
+  position: absolute;
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.4s ease;
+}
+
+/* Light mode state (default) */
+.theme-toggle-btn .sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+.theme-toggle-btn .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.2);
+}
+
+/* Dark mode state */
+[data-theme="dark"] .theme-toggle-btn .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.2);
+}
+[data-theme="dark"] .theme-toggle-btn .moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
