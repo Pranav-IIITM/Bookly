@@ -216,8 +216,8 @@ async function fetchBookings() {
 // ── Event wiring ─────────────────────────────────────────────
 
 refreshButton.addEventListener("click", fetchBookings);
-logoutButton.addEventListener("click", handleLogout);
-profileLogoutButton.addEventListener("click", handleLogout);
+if (logoutButton) logoutButton.addEventListener("click", handleLogout);
+if (profileLogoutButton) profileLogoutButton.addEventListener("click", handleLogout);
 
 // Show cached profile immediately while Firebase initialises (avoids flash).
 const cachedProfile = loadProfile();
